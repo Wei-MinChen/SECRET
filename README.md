@@ -102,6 +102,8 @@ heatmap of their correlations.
 
 ## Citation
 
+If you use SECRET, please cite:
+
 Chen W-M, Manichaikul A, Onengut-Gumuscu S, Worrall BB, Rich SS. Prediction of Polygenic Risks by
-Screening Thousands of Polygenic Scores. bioRxiv (2025).
-<https://doi.org/10.1101/2025.10.03.680330>
+Screening Thousands of Polygenic Scores. *Genetic Epidemiology* 2026; 51:e70071.
+<https://doi.org/10.1002/gepi.70071>

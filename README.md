@@ -16,11 +16,18 @@ writes the score file that SECRET reads.
 
 SECRET starts with a PGS-wide scan: every score is evaluated against the trait in your data, by its AUC
 for a binary trait or by the R² of its association with a quantitative trait, and the scores are ranked.
-Two prediction models come out of the ranking:
+Five prediction models come out of the ranking:
 
 - **SECRET-Best**, the top-ranked score (`BEST` in the output);
-- **SECRET-WTSUM**, a weighted sum of several of the top scores, after scores that are highly correlated
-  with each other have been pruned (`WTSUM` in the output).
+- **SECRET-WTSUM**, a weighted sum of the top-ranked scores, with each score weighted by its regression
+  coefficient, after scores that are highly correlated with a more predictive one have been pruned
+  (`WTSUM` in the output). SECRET-Best is the special case of SECRET-WTSUM with one score;
+- **SECRET-Ridge**, **SECRET-Net** and **SECRET-Lasso**, combinations of the top-ranked scores fitted by
+  ridge regression, the elastic net and the lasso. Unlike SECRET-WTSUM, these three take the correlations
+  among the top scores into account in the model instead of pruning them.
+
+By default the combined models use the top 30 scores (`--ntop`), and SECRET-WTSUM drops a score whose
+R² with a more predictive score is above 0.2 (`--pruner2`).
 
 SECRET can also use parent–offspring trios in a family-based version of the method (`--tdt`). The
 approach is meant for studies of any size with genome-wide SNP data, and is especially useful when the
